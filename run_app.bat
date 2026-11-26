@@ -1,15 +1,23 @@
 @echo off
+title Scientific Image Forgery Detector
+
 cd /d "%~dp0"
-if not exist .venv\Scripts\python.exe (
-  py -3.11 -m venv .venv
-  if errorlevel 1 goto fail
+
+echo Activating scientific_unet311 environment...
+
+call "E:\anaconda3\Scripts\activate.bat" scientific_unet311
+
+if errorlevel 1 (
+    echo ERROR: Environment activation failed.
+    pause
+    exit /b 1
 )
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-if errorlevel 1 goto fail
-.venv\Scripts\python.exe -m streamlit run app.py
-if errorlevel 1 goto fail
-exit /b 0
-:fail
-echo Setup failed. Install Python 3.11 and check your internet connection. See README.md.
+
+echo Checking Python version...
+python --version
+
+echo Starting Scientific Image Forgery Detector...
+
+python -m streamlit run app.py
+
 pause
-exit /b 1
