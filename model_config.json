@@ -1,0 +1,41 @@
+{
+    "architecture": "UNet",
+    "checkpoint_epoch": 10,
+    "image_size": 512,
+    "input_channels": 3,
+    "output_channels": 1,
+    "parameters": 7763041,
+    "default_mode": "Balanced",
+    "training_images": 4097,
+    "validation_images": 1031,
+    "always_authentic_baseline": 0.4655674102812803,
+    "modes": {
+        "Strict": {
+            "threshold": 0.9,
+            "min_area": 0.01,
+            "of1": 0.47094467092762493,
+            "authentic_accuracy": 0.9729166666666667,
+            "forged_recall": 0.10526315789473684,
+            "forged_of1": 0.0336550920623979,
+            "balanced_accuracy": 0.5390899122807018
+        },
+        "Balanced": {
+            "threshold": 0.85,
+            "min_area": 0.0,
+            "of1": 0.36524506271950474,
+            "authentic_accuracy": 0.7020833333333333,
+            "forged_recall": 0.4537205081669691,
+            "forged_of1": 0.07181063459856515,
+            "balanced_accuracy": 0.5779019207501512
+        },
+        "Sensitive": {
+            "threshold": 0.3,
+            "min_area": 0.0001,
+            "of1": 0.20035717907879552,
+            "authentic_accuracy": 0.17916666666666667,
+            "forged_recall": 0.8656987295825771,
+            "forged_of1": 0.21881715359389867,
+            "balanced_accuracy": 0.5224326981246219
+        }
+    }
+}
